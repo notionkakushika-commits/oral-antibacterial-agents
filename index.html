@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b8f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OAA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>成人 経口抗菌薬選択</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <aside>
+      <div class="app-title">
+        <div>
+          <h1>成人 経口抗菌薬選択</h1>
+          <p class="subtitle">外来で内服を検討する成人向け。小児用量は非表示。最終処方前に添付文書、院内採用薬、地域耐性率を確認。</p>
+        </div>
+        <span class="badge">医療者用</span>
+      </div>
+
+      <div>
+        <label for="disease">疾患</label>
+        <select id="disease"></select>
+      </div>
+
+      <div>
+        <label>GFR / Ccr 区分</label>
+        <div class="segmented" id="gfrButtons">
+          <button class="active" data-gfr="normal">60以上</button>
+          <button data-gfr="mild">30-59</button>
+          <button data-gfr="low">15-29</button>
+          <button data-gfr="hd">15未満/透析</button>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label>使えない理由・注意条件</label>
+        <label class="check"><input type="checkbox" value="penicillin"><span>ペニシリン系でアナフィラキシー、重症薬疹などの既往</span></label>
+        <label class="check"><input type="checkbox" value="cephalosporin"><span>セフェム系で重症過敏症の既往</span></label>
+        <label class="check"><input type="checkbox" value="mono"><span>伝染性単核症が疑わしい、または診断済み</span></label>
+        <label class="check"><input type="checkbox" value="sulfa"><span>サルファ剤過敏症、妊娠、G6PD欠乏などでST合剤を避けたい</span></label>
+        <label class="check"><input type="checkbox" value="quinolone"><span>腱障害、QT延長、妊娠可能性などでニューキノロンを避けたい</span></label>
+        <label class="check"><input type="checkbox" value="renalAvoid"><span>高度腎機能低下で腎排泄薬の調整を避けたい</span></label>
+        <label class="check"><input type="checkbox" value="severe"><span>低酸素、敗血症疑い、経口摂取困難、膿瘍/壊死/膿胸などがある</span></label>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="topbar">
+        <div class="disease-line">
+          <h2 id="diseaseTitle"></h2>
+          <button class="severity-button" id="severityOpen">重症度</button>
+        </div>
+        <div class="gfr-pill" id="gfrLabel"></div>
+      </div>
+
+      <div class="grid">
+        <div class="therapy-card primary">
+          <div class="card-head">
+            <span class="rank" id="mainRank"></span>
+            <span class="status" id="mainStatus"></span>
+          </div>
+          <div class="card-body">
+            <div id="drugList" class="drug-list"></div>
+            <div class="dose">
+              <strong id="doseText"></strong>
+              <span id="doseSub"></span>
+            </div>
+
+            <div class="notes">
+              <div class="note danger" id="contraText"></div>
+              <div class="note warn" id="renalText"></div>
+              <div class="note" id="patientText"></div>
+              <div class="note ok" id="evidenceText"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="info-card">
+            <h3>次の候補</h3>
+            <div class="stack" id="alternatives"></div>
+          </div>
+
+          <div class="info-card">
+            <h3>この疾患で確認すること</h3>
+            <ul id="checkpoints"></ul>
+          </div>
+
+          <div class="info-card sources">
+            参考: PMDA/添付文書、成人肺炎診療ガイドライン2024、厚労省 抗微生物薬適正使用の手引き、IDSA SSTI guideline、NICE Pneumonia guidance、Notion掲載の抗菌薬シート。全薬剤を実装する前に薬剤師レビューを想定。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="severityDialog">
+    <div class="modal-head">
+      <h2 id="severityTitle"></h2>
+      <button class="close" id="severityClose" aria-label="閉じる">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="severity-list" id="severityList"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#176b8f"/>
+  <circle cx="160" cy="168" r="62" fill="#eef8fb"/>
+  <rect x="184" y="134" width="230" height="68" rx="34" fill="#eef8fb"/>
+  <rect x="114" y="252" width="284" height="72" rx="36" fill="#0f8f75"/>
+  <rect x="114" y="252" width="142" height="72" rx="36" fill="#ffffff" opacity=".92"/>
+  <text x="256" y="415" text-anchor="middle" font-family="Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">OAA</text>
+</svg>
